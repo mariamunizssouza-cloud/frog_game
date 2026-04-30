@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joias de Nossa Terra — Anfíbios da Bahia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vd:#1f3d16;--vm:#3a6328;--vc:#6aad45;--vn:#7ed957;
+  --do:#d4a030;--dc:#ebb753;
+  --cr:#f5f0e8;--ce:#ede5d3;--br:#ffffff;
+  --tx:#1a2e13;--ts:#4a6340;--sb:rgba(31,61,22,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-height:100vh}
+.hero{background:var(--vd);padding:3rem 1.5rem 2.2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 15% 50%,rgba(106,173,69,.12),transparent 70%),radial-gradient(ellipse 60% 80% at 85% 30%,rgba(212,160,48,.1),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--dc);border:1px solid rgba(235,183,83,.35);padding:4px 14px;border-radius:20px;margin-bottom:1.1rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.2rem);color:#fff;line-height:1.15;margin-bottom:.5rem}
+.hero h1 em{font-style:italic;color:var(--vn)}
+.hero-sub{font-size:clamp(.88rem,2.5vw,1rem);color:rgba(245,240,232,.65);max-width:460px;margin:0 auto 1.8rem;line-height:1.6;font-weight:300}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(245,240,232,.8);font-size:11.5px;padding:4px 12px;border-radius:20px}
+.tabs{display:flex;background:var(--vd);border-top:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:100;overflow-x:auto}
+.tab{flex:1;min-width:130px;padding:13px 10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:rgba(245,240,232,.5);background:none;border:none;border-bottom:2.5px solid transparent;cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap}
+.tab:hover{color:rgba(245,240,232,.85)}
+.tab.on{color:var(--vn);border-bottom-color:var(--vn)}
+.panel{display:none;padding:1.8rem 1rem 4rem;max-width:680px;margin:0 auto}
+.panel.on{display:block}
+.panel-hd{margin-bottom:1.6rem;padding-bottom:1.1rem;border-bottom:1px solid var(--ce)}
+.panel-hd h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--vd);margin-bottom:3px}
+.panel-hd p{font-size:13px;color:var(--ts)}
+.score{display:flex;justify-content:center;gap:2rem;margin-bottom:1.4rem}
+.si{text-align:center}
+.sn{font-family:'Playfair Display',serif;font-size:2rem;color:var(--vm);line-height:1}
+.sl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ts);margin-top:2px}
+.prog-wrap{display:flex;align-items:center;gap:10px;margin-bottom:1.4rem}
+.prog-track{flex:1;height:3px;background:var(--ce);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--vc);transition:width .4s ease}
+.prog-txt{font-size:12px;color:var(--ts);white-space:nowrap}
+.card{background:var(--br);border-radius:16px;overflow:hidden;box-shadow:0 4px 24px var(--sb)}
+.photo-wrap{width:100%;aspect-ratio:16/10;background:var(--ce);position:relative;overflow:hidden}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
+.photo-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--ts);font-size:13px;text-align:center;padding:1rem}
+.spinner{width:28px;height:28px;border:3px solid var(--ce);border-top-color:var(--vc);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.credit{position:absolute;bottom:8px;right:10px;font-size:10px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.4);padding:2px 7px;border-radius:4px;backdrop-filter:blur(4px)}
+.obs-link{position:absolute;bottom:8px;left:10px;font-size:10px;color:rgba(255,255,255,.85);background:rgba(0,0,0,.4);padding:2px 7px;border-radius:4px;text-decoration:none;backdrop-filter:blur(4px)}
+.obs-link:hover{background:rgba(0,0,0,.6)}
+.cbody{padding:1.3rem 1.4rem}
+.qlabel{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ts);margin-bottom:.7rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{padding:10px 12px;border-radius:10px;font-size:13px;cursor:pointer;border:1.5px solid var(--ce);background:var(--cr);color:var(--tx);text-align:left;line-height:1.4;font-family:'DM Sans',sans-serif;transition:background .15s,border-color .15s}
+.opt:hover:not(:disabled){background:var(--ce);border-color:#c8d8c0}
+.opt:disabled{cursor:default}
+.opt.ok{background:rgba(106,173,69,.15);border-color:rgba(106,173,69,.5);color:#1e5c0e;font-weight:500}
+.opt.no{background:rgba(180,60,40,.1);border-color:rgba(180,60,40,.4);color:#7a2010}
+.opt.show{background:rgba(106,173,69,.15);border-color:rgba(106,173,69,.5);color:#1e5c0e;font-weight:500}
+.badge{display:inline-block;font-size:11px;font-weight:500;color:var(--vm);background:rgba(58,99,40,.09);border:1px solid rgba(58,99,40,.2);padding:3px 10px;border-radius:20px;margin-bottom:.85rem}
+.qtext{font-size:15px;line-height:1.65;color:var(--tx);margin-bottom:1.1rem}
+.btns{display:flex;gap:10px}
+.btf{flex:1;padding:11px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;border:1.5px solid;font-family:'DM Sans',sans-serif;transition:transform .1s}
+.btf:active{transform:scale(.97)}
+.btf:disabled{opacity:.4;cursor:default}
+.btv{background:rgba(106,173,69,.1);color:#2a6b18;border-color:rgba(106,173,69,.4)}
+.btv:hover:not(:disabled){background:rgba(106,173,69,.18)}
+.btm{background:rgba(180,60,40,.08);color:#8b2615;border-color:rgba(180,60,40,.3)}
+.btm:hover:not(:disabled){background:rgba(180,60,40,.14)}
+.fb{margin-top:.9rem;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.6;display:none}
+.fb.on{display:block}
+.fb.ok{background:rgba(106,173,69,.12);border:1px solid rgba(106,173,69,.3);color:#1e5c0e}
+.fb.no{background:rgba(180,60,40,.09);border:1px solid rgba(180,60,40,.3);color:#7a2010}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem}
+.note{font-size:11px;color:#bbb}
+.btn-nx{padding:8px 20px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--vm);color:#fff;border:none;font-family:'DM Sans',sans-serif;transition:background .15s}
+.btn-nx:hover{background:var(--vd)}
+.result{display:none;background:var(--br);border-radius:16px;padding:3rem 1.5rem;text-align:center;box-shadow:0 4px 24px var(--sb)}
+.re{font-size:52px;margin-bottom:1rem}
+.rt{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--vd);margin-bottom:.5rem}
+.rs{font-size:15px;color:var(--ts);line-height:1.6;margin-bottom:1.4rem}
+.btn-rs{padding:10px 26px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;background:var(--vm);color:#fff;border:none;font-family:'DM Sans',sans-serif}
+.btn-rs:hover{background:var(--vd)}
+footer{text-align:center;padding:1.8rem 1rem;font-size:11px;color:var(--ts);border-top:1px solid var(--ce)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">PIBEX · UFBA · Museu de História Natural da Bahia</div>
+  <h1>Joias de<br><em>Nossa Terra</em></h1>
+  <p class="hero-sub">Sapos, Rãs, Pererecas e Cecílias da Bahia — dois jogos interativos para explorar os anfíbios da nossa terra.</p>
+  <div class="pills">
+    <span class="pill">Anfíbios da Bahia</span>
+    <span class="pill">Mata Atlântica · Caatinga · Cerrado</span>
+    <span class="pill">Árvore da Vida</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" onclick="showTab('fotos',this)">📸 Identifique a Família</button>
+  <button class="tab" onclick="showTab('vm',this)">✅ Verdade ou Mentira</button>
+</nav>
+
+<section class="panel on" id="panel-fotos">
+  <div class="panel-hd">
+    <h2>Identifique a Família</h2>
+    <p>Observe a foto e escolha a família correta entre as 4 opções. Se a foto não carregar, clique em "Ver no iNaturalist".</p>
+  </div>
+  <div class="score">
+    <div class="si"><div class="sn" id="fc">0</div><div class="sl">corretas</div></div>
+    <div class="si"><div class="sn" id="fw">0</div><div class="sl">erradas</div></div>
+    <div class="si"><div class="sn" id="ft">0</div><div class="sl">respondidas</div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="fp" style="width:0%"></div></div>
+    <span class="prog-txt" id="fpt">1 / 15</span>
+  </div>
+  <div class="card" id="fcard">
+    <div class="photo-wrap">
+      <div class="photo-loading" id="floading"><div class="spinner"></div><span>Carregando foto…</span></div>
+      <img id="fimg" src="" alt=""
+        onload="this.style.opacity=1;document.getElementById('floading').style.display='none'"
+        onerror="document.getElementById('floading').innerHTML='<span>Foto indisponível — clique em ↙ Ver no iNaturalist</span>'">
+      <span class="credit" id="fcredit"></span>
+      <a class="obs-link" id="flink" href="#" target="_blank" rel="noopener">Ver no iNaturalist ↗</a>
+    </div>
+    <div class="cbody">
+      <div class="qlabel">A qual família pertence este anfíbio?</div>
+      <div class="opts" id="fopts"></div>
+      <div class="fb" id="ffb"></div>
+      <div class="nav">
+        <span class="note">Embaralhadas a cada rodada</span>
+        <button class="btn-nx" id="fnx" onclick="fNext()" style="display:none">Próxima →</button>
+      </div>
+    </div>
+  </div>
+  <div class="result" id="fres">
+    <div class="re" id="fre"></div><div class="rt" id="frt"></div>
+    <div class="rs" id="frs"></div>
+    <button class="btn-rs" onclick="fRestart()">Jogar novamente</button>
+  </div>
+</section>
+
+<section class="panel" id="panel-vm">
+  <div class="panel-hd">
+    <h2>Verdade ou Mentira?</h2>
+    <p>Leia a afirmação sobre os anfíbios da Bahia e decida: é verdade ou mentira?</p>
+  </div>
+  <div class="score">
+    <div class="si"><div class="sn" id="vc">0</div><div class="sl">corretas</div></div>
+    <div class="si"><div class="sn" id="vw">0</div><div class="sl">erradas</div></div>
+    <div class="si"><div class="sn" id="vt">0</div><div class="sl">respondidas</div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="vp" style="width:0%"></div></div>
+    <span class="prog-txt" id="vpt">1 / 25</span>
+  </div>
+  <div class="card" id="vcard">
+    <div class="cbody">
+      <div class="badge" id="vbadge"></div>
+      <div class="qtext" id="vq"></div>
+      <div class="btns">
+        <button class="btf btv" id="bv" onclick="vAnswer(true)">✔ Verdade</button>
+        <button class="btf btm" id="bm" onclick="vAnswer(false)">✘ Mentira</button>
+      </div>
+      <div class="fb" id="vfb"></div>
+      <div class="nav">
+        <span class="note">Embaralhadas a cada rodada</span>
+        <button class="btn-nx" id="vnx" onclick="vNext()" style="display:none">Próxima →</button>
+      </div>
+    </div>
+  </div>
+  <div class="result" id="vres">
+    <div class="re" id="vre"></div><div class="rt" id="vrt"></div>
+    <div class="rs" id="vrs"></div>
+    <button class="btn-rs" onclick="vRestart()">Jogar novamente</button>
+  </div>
+</section>
+
+<footer>
+  Exposição <strong>Árvore da Vida: Os Anfíbios</strong> · Museu de História Natural da Bahia · UFBA · PROEXT<br>
+  Fotos: iNaturalist (CC-BY / CC-BY-NC / CC-BY-SA) · Conteúdo baseado em literatura científica especializada
+</footer>
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('panel-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ── Jogo 1: Fotos ────────────────────────────────────────
+// Observações confirmadas por Maria Muniz.
+// As imagens são carregadas diretamente via iNaturalist.
+// Se o S3 bloquear, o visitante pode clicar em "Ver no iNaturalist".
+const PHOTOS=[
+  {obs:'247515510',familia:'Centrolenidae',genero:'Vitreorana',autor:'Henrique Nogueira',lic:'CC-BY',
+   fato:'Centrolenidae (pererecas-de-vidro): peritônio ventral transparente — dá para ver o coração batendo! Ovos depositados em folhas sobre riachos. Centroleninae têm ossos de cor verde!'},
+  {obs:'144247252',familia:'Centrolenidae',genero:'Vitreorana',autor:'Alessandher Piva',lic:'CC-BY',
+   fato:'As 3 espécies baianas de Centrolenidae pertencem ao gênero Vitreorana, na Mata Atlântica do sul da Bahia associadas a riachos.'},
+  {obs:'259043355',familia:'Centrolenidae',genero:'Vitreorana',autor:'Annette Herz',lic:'CC-BY',
+   fato:'Centrolenídeos depositam ovos em folhas sobre riachos — após a eclosão os girinos caem na água. Observe os ovos visíveis na foto!'},
+  {obs:'200302793',familia:'Gymnophiona',genero:'Cecília',autor:'Diogo Luiz',lic:'CC-BY',
+   fato:'Gymnophiona (cecílias): anfíbios ápteros e alongados, fossoriais. Na Bahia: Typhlonectidae e Siphonopidae. Perderam olhos e várias características dos outros Lissamphibia.'},
+  {obs:'198148939',familia:'Gymnophiona',genero:'Siphonops',autor:'Salomão J. F. Bispo',lic:'CC-BY',
+   fato:'Cecílias são os únicos anfíbios vermiformes. Corpo anelado, sem patas. Espécies baianas de Siphonopidae têm hábitos terrestres e fossoriais.'},
+  {obs:'224885538',familia:'Bufonidae',genero:'Frostius',autor:'Gustavo Sandres',lic:'CC-BY-SA',
+   fato:'Bufonidae: sem dentes, com órgão de Bidder nos machos (pode virar ovário funcional!) e glândulas parótidas. Na Bahia: Rhinella, Frostius e Dendrophryniscus.'},
+  {obs:'224885548',familia:'Aromobatidae',genero:'Allobates',autor:'Gustavo Sandres',lic:'CC-BY-NC',
+   fato:'Aromobatidae: sem alcaloides tóxicos, ao contrário dos dendrobatídeos. Allobates olfersioides é a única espécie na Bahia, endêmica da Mata Atlântica do sul.'},
+  {obs:'169503975',familia:'Aromobatidae',genero:'Allobates',autor:'iagox212',lic:'CC-BY-NC',
+   fato:'Em Aromobatidae os pais transportam os girinos nas costas até corpos d\'água após a eclosão — fascinante cuidado parental!'},
+  {obs:'67537412',familia:'Brachycephalidae',genero:'Brachycephalus',autor:'Omar Rojas-Padilla',lic:'CC-BY-NC',
+   fato:'Brachycephalus pulex, espécie baiana, é o menor vertebrado do mundo (7 mm)! O gênero tem ossificação dérmica no dorso e desenvolvimento direto — sem girinos aquáticos.'},
+  {obs:'67537394',familia:'Brachycephalidae',genero:'Ischnocnema',autor:'Omar Rojas-Padilla',lic:'CC-BY-NC',
+   fato:'Ischnocnema é monofilético e suportado por caracteres moleculares. Machos têm almofada nupcial glandular no dedo I — sinapomorfia do grupo.'},
+  {obs:'69223579',familia:'Pipidae',genero:'Pipa',autor:'Esteban Diego Koch',lic:'CC-BY-NC',
+   fato:'Pipidae: sem língua, corpo achatado, pés palmados, linha lateral funcional na fase adulta. Em Pipa pipa os ovos se desenvolvem embutidos na pele do dorso da fêmea!'},
+  {obs:'270455116',familia:'Craugastoridae',genero:'Pristimantis',autor:'Reuber Brandão',lic:'CC-BY',
+   fato:'Craugastoridae: sinapomorfia principal é o 1º dedo mais longo que o 2º. Desenvolvimento direto. Haddadus binotatus é gênero endêmico da Bahia, críptico no folhiço.'},
+  {obs:'256269454',familia:'Leptodactylidae',genero:'Physalaemus',autor:'Reuber Brandão',lic:'CC-BY',
+   fato:'Leptodactylidae é uma das famílias mais diversas na Bahia: Leptodactylus, Physalaemus, Adenomera, Pseudopaludicola — modos reprodutivos muito variados.'},
+  {obs:'67537386',familia:'Hemiphractidae',genero:'Gastrotheca',autor:'Omar Rojas-Padilla',lic:'CC-BY-NC',
+   fato:'Hemiphractidae: Gastrotheca incuba embriões em bolsa dorsal. Os girinos têm brânquias em sino que funcionam como pseudoplacentas com a circulação da mãe!'},
+  {obs:'262382755',familia:'Odontophrynidae',genero:'Proceratophrys',autor:'Tatiele Tristão',lic:'CC-BY-NC',
+   fato:'Odontophrynidae: Proceratophrys tem projeções palpebrais acima dos olhos que imitam folhas secas — mestres da camuflagem no folhiço da Mata Atlântica.'},
+];
+
+// Carrega a foto via proxy do iNaturalist (thumbnail disponível publicamente)
+function imgUrl(obsId){
+  // Formato público de thumbnail do iNaturalist via observation
+  return `https://inaturalist-open-data.s3.amazonaws.com/photos/${obsId}/medium.jpg`;
+}
+
+const ALL_FAM=[...new Set(PHOTOS.map(p=>p.familia))];
+function sh(a){return a.sort(()=>Math.random()-.5)}
+function getOpts(c){return sh([c,...sh(ALL_FAM.filter(f=>f!==c)).slice(0,3)])}
+
+let fQs=[],fIdx=0,fC=0,fW=0,fDone=false;
+
+function fRestart(){
+  fQs=sh([...PHOTOS]);fIdx=0;fC=0;fW=0;fDone=false;
+  document.getElementById('fres').style.display='none';
+  document.getElementById('fcard').style.display='block';
+  ['fc','fw','ft'].forEach(id=>document.getElementById(id).textContent=0);
+  fRender();
+}
+
+function fRender(){
+  const q=fQs[fIdx];
+  const img=document.getElementById('fimg');
+  const ld=document.getElementById('floading');
+  img.style.opacity=0;
+  ld.style.display='flex';
+  ld.innerHTML='<div class="spinner"></div><span>Carregando foto…</span>';
+  // Tenta carregar via S3; se falhar, mostra link para o iNaturalist
+  img.src=`https://inaturalist-open-data.s3.amazonaws.com/photos/${q.obs}/medium.jpg`;
+  document.getElementById('fcredit').textContent='© '+q.autor+' ('+q.lic+')';
+  document.getElementById('flink').href='https://www.inaturalist.org/observations/'+q.obs;
+  fDone=false;
+  const fb=document.getElementById('ffb');fb.className='fb';fb.textContent='';
+  document.getElementById('fnx').style.display='none';
+  const grid=document.getElementById('fopts');grid.innerHTML='';
+  getOpts(q.familia).forEach(f=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=f;
+    b.onclick=()=>fAnswer(f);grid.appendChild(b);
+  });
+  document.getElementById('fp').style.width=Math.round(fIdx/fQs.length*100)+'%';
+  document.getElementById('fpt').textContent=(fIdx+1)+' / '+fQs.length;
+}
+
+function fAnswer(chosen){
+  if(fDone)return;fDone=true;
+  const q=fQs[fIdx];
+  document.querySelectorAll('#fopts .opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('ffb');
+  if(chosen===q.familia){
+    fC++;document.getElementById('fc').textContent=fC;
+    document.querySelectorAll('#fopts .opt').forEach(b=>{if(b.textContent===chosen)b.classList.add('ok')});
+    fb.className='fb ok on';
+    fb.innerHTML='<strong>Correto!</strong> '+q.fato;
+  }else{
+    fW++;document.getElementById('fw').textContent=fW;
+    document.querySelectorAll('#fopts .opt').forEach(b=>{
+      if(b.textContent===chosen)b.classList.add('no');
+      if(b.textContent===q.familia)b.classList.add('show');
+    });
+    fb.className='fb no on';
+    fb.innerHTML='<strong>Errado.</strong> É <strong>'+q.familia+'</strong>. '+q.fato;
+  }
+  document.getElementById('ft').textContent=fC+fW;
+  document.getElementById('fnx').style.display='block';
+}
+
+function fNext(){fIdx++;fIdx>=fQs.length?fShowRes():fRender()}
+
+function fShowRes(){
+  document.getElementById('fcard').style.display='none';
+  document.getElementById('fres').style.display='block';
+  document.getElementById('fp').style.width='100%';
+  document.getElementById('fpt').textContent=fQs.length+' / '+fQs.length;
+  const pct=Math.round(fC/fQs.length*100);
+  const m=[[90,'🐸','Naturalista nato(a)!','Você reconhece os anfíbios da Bahia de primeira!'],
+            [70,'🌿','Muito bem!','Você conhece bem as joias da nossa terra.'],
+            [50,'🔍','Bom esforço!','Continue explorando a exposição para aprender mais.'],
+            [0,'🌱','A exposição vai te surpreender!','Há muito para descobrir sobre os anfíbios da Bahia.']];
+  const [,e,t,s]=m.find(([n])=>pct>=n);
+  document.getElementById('fre').textContent=e;
+  document.getElementById('frt').textContent=t;
+  document.getElementById('frs').textContent=fC+' de '+fQs.length+' corretas ('+pct+'%). '+s;
+}
+
+// ── Jogo 2: Verdade ou Mentira ────────────────────────────
+const VQ=[
+  {f:'Allophrynidae',q:'A única espécie de Allophrynidae na Bahia, Allophryne relicta, é encontrada apenas no sul do estado, na Mata Atlântica.',a:true,e:'Verdade! Allophryne relicta é endêmica do município de Uruçuca, sul da Bahia. Está em risco pela IUCN por distribuição extremamente restrita.'},
+  {f:'Allophrynidae',q:'Os machos de Allophryne relicta podem medir mais de 10 cm.',a:false,e:'Mentira! Os machos medem apenas 19,9–21,9 mm — é uma espécie muito pequena.'},
+  {f:'Aromobatidae',q:'Allobates olfersioides possui alcaloides tóxicos na pele, como as rãs-dardo venenosas (Dendrobatidae).',a:false,e:'Mentira! Aromobatidae se diferencia de Dendrobatidae justamente pela ausência de alcaloides na pele.'},
+  {f:'Aromobatidae',q:'Em Allobates olfersioides, após a eclosão dos ovos no solo, os pais carregam os girinos nas costas até corpos d\'água.',a:true,e:'Verdade! Cuidado parental com transporte de girinos — um dos comportamentos mais fascinantes da família.'},
+  {f:'Brachycephalidae',q:'Brachycephalus pulex, espécie endêmica da Bahia, é o menor vertebrado do mundo.',a:true,e:'Verdade! Com apenas 7 mm, Br. pulex foi confirmado o menor vertebrado do mundo (Bolaños et al., 2024).'},
+  {f:'Brachycephalidae',q:'Brachycephalus possui placas ósseas fusionadas à pele do dorso — ossificação dérmica.',a:true,e:'Verdade! A ossificação dérmica é uma das marcas morfológicas mais incomuns do gênero.'},
+  {f:'Brachycephalidae',q:'Brachycephalidae possui estágio larval aquático obrigatório, com girinos de vida longa.',a:false,e:'Mentira! Desenvolvimento direto: os ovos eclodem diretamente em juvenis, sem girinos aquáticos.'},
+  {f:'Bufonidae',q:'O órgão de Bidder nos machos de Bufonidae pode se transformar em ovário funcional na ausência dos testículos.',a:true,e:'Verdade! Experimentos demonstraram reversão sexual — o órgão de Bidder pode virar ovário funcional produzindo estrogênios.'},
+  {f:'Bufonidae',q:'Todos os bufonídeos da Bahia são grandes — os menores medem ao menos 10 cm.',a:false,e:'Mentira! Dendrophryniscus (presente na Bahia) tem espécies com menos de 20 mm. Já Rhinella jimi pode ultrapassar 23 cm!'},
+  {f:'Bufonidae',q:'Os bufonídeos são completamente desdentados — sem dentes em nenhuma das maxilas.',a:true,e:'Verdade! Ausência completa de dentes é uma das características diagnósticas de Bufonidae.'},
+  {f:'Centrolenidae',q:'As pererecas-de-vidro (Centrolenidae) têm o ventre translúcido, permitindo ver órgãos como coração e fígado.',a:true,e:'Verdade! O peritônio ventral transparente é uma sinapomorfia de Centrolenidae — dá para ver o coração batendo!'},
+  {f:'Centrolenidae',q:'Vitreorana baliomma deposita seus ovos diretamente na água, como a maioria dos anuros.',a:false,e:'Mentira! Centrolenídeos depositam ovos em folhas sobre riachos — os girinos caem na água após a eclosão.'},
+  {f:'Centrolenidae',q:'Os Centroleninae, grupo das espécies baianas de Vitreorana, possuem ossos de cor verde por pigmentos biliverdínicos.',a:true,e:'Verdade! Ossos verdes por biliverdina — uma das curiosidades mais marcantes do grupo!'},
+  {f:'Craugastoridae',q:'Em Craugastoridae, o primeiro dedo da mão é mais longo que o segundo — uma sinapomorfia do grupo.',a:true,e:'Verdade! O 1º dedo mais longo que o 2º é a sinapomorfia morfológica mais citada de Craugastoridae.'},
+  {f:'Craugastoridae',q:'Haddadus binotatus é uma espécie colorida e conspícua, fácil de ver no chão da floresta.',a:false,e:'Mentira! Coloração críptica em tons de marrom — perfeitamente camuflada no folhiço úmido da Mata Atlântica.'},
+  {f:'Hemiphractidae',q:'Gastrotheca, único gênero de Hemiphractidae na Bahia, incuba os embriões numa bolsa dorsal especializada.',a:true,e:'Verdade! As fêmeas carregam os embriões em bolsa dorsal. Os girinos têm brânquias em sino que funcionam como pseudoplacentas!'},
+  {f:'Hemiphractidae',q:'Todos os Hemiphractidae transportam os ovos abertamente no dorso, sem estrutura especializada.',a:false,e:'Mentira! Existem modos diferentes: dorso aberto (Hemiphractus) vs bolsa dorsal fechada (Gastrotheca) — o gênero presente na Bahia.'},
+  {f:'Leptodactylidae',q:'Physalaemus nattereri exibe comportamento deimatístico e produz peptídeos bioativos na pele como defesa.',a:true,e:'Verdade! Physalaemus nattereri usa comportamento de susto e sua secreção cutânea foi estudada por espectrometria de massa.'},
+  {f:'Microhylidae',q:'Alguns Microhylidae produzem secreção adesiva usada no amplexo pois suas pernas curtas não abraçam a fêmea.',a:true,e:'Verdade! Em Dermatonotus a secreção adesiva ventral compensa as pernas curtas durante a reprodução — solução evolutiva fascinante!'},
+  {f:'Microhylidae',q:'Os microhilídeos baianos têm dieta generalista, comendo insetos variados do folhiço.',a:false,e:'Mentira! Gastrophryninae (maioria das espécies baianas) é especializada em formigas e cupins.'},
+  {f:'Pipidae',q:'A família Pipidae é completamente adaptada à vida aquática e não possui língua.',a:true,e:'Verdade! Pipídeos: sem língua, corpo achatado, pés palmados, linha lateral funcional na fase adulta — únicos entre anuros.'},
+  {f:'Pipidae',q:'Em Pipa pipa, os ovos são depositados na água e os girinos sobem à superfície para respirar.',a:false,e:'Mentira! Os ovos ficam embutidos na pele do dorso da fêmea durante todo o desenvolvimento — um dos modos mais impressionantes dos vertebrados!'},
+  {f:'Odontophrynidae',q:'Proceratophrys, gênero de Odontophrynidae na Bahia, possui projeções acima dos olhos que auxiliam na camuflagem no folhiço.',a:true,e:'Verdade! As projeções palpebrais de Proceratophrys imitam folhas secas, tornando esses sapos mestres da camuflagem.'},
+  {f:'Lissamphibia',q:'Os anfíbios modernos (Lissamphibia) possuem dois côndilos occipitais, conferindo maior mobilidade da cabeça.',a:true,e:'Verdade! Os dois côndilos occipitais são uma sinapomorfia de Lissamphibia, permitindo maior mobilidade da cabeça.'},
+  {f:'Lissamphibia',q:'Todas as cecílias (Gymnophiona) possuem bastões verdes na retina e opérculo auditivo, como os anuros.',a:false,e:'Mentira! As cecílias perderam o opérculo auditivo e os bastões verdes da retina — são exceções dentro de Lissamphibia.'},
+];
+
+let vQs=[],vIdx=0,vC=0,vW=0,vDone=false;
+
+function vRestart(){
+  vQs=sh([...VQ]);vIdx=0;vC=0;vW=0;vDone=false;
+  document.getElementById('vres').style.display='none';
+  document.getElementById('vcard').style.display='block';
+  ['vc','vw','vt'].forEach(id=>document.getElementById(id).textContent=0);
+  vRender();
+}
+
+function vRender(){
+  const q=vQs[vIdx];
+  document.getElementById('vbadge').textContent=q.f;
+  document.getElementById('vq').textContent=q.q;
+  document.getElementById('bv').disabled=false;
+  document.getElementById('bm').disabled=false;
+  const fb=document.getElementById('vfb');fb.className='fb';fb.textContent='';
+  document.getElementById('vnx').style.display='none';vDone=false;
+  document.getElementById('vp').style.width=Math.round(vIdx/vQs.length*100)+'%';
+  document.getElementById('vpt').textContent=(vIdx+1)+' / '+vQs.length;
+}
+
+function vAnswer(val){
+  if(vDone)return;vDone=true;
+  const q=vQs[vIdx];
+  document.getElementById('bv').disabled=true;document.getElementById('bm').disabled=true;
+  const fb=document.getElementById('vfb');
+  if(val===q.a){
+    vC++;document.getElementById('vc').textContent=vC;
+    fb.className='fb ok on';fb.textContent='Correto! '+q.e;
+  }else{
+    vW++;document.getElementById('vw').textContent=vW;
+    fb.className='fb no on';fb.textContent='Errado! '+q.e;
+  }
+  document.getElementById('vt').textContent=vC+vW;
+  document.getElementById('vnx').style.display='block';
+}
+
+function vNext(){vIdx++;vIdx>=vQs.length?vShowRes():vRender()}
+
+function vShowRes(){
+  document.getElementById('vcard').style.display='none';
+  document.getElementById('vres').style.display='block';
+  document.getElementById('vp').style.width='100%';
+  document.getElementById('vpt').textContent=vQs.length+' / '+vQs.length;
+  const pct=Math.round(vC/vQs.length*100);
+  const m=[[90,'🐸','Herpetólogo(a) de primeira!','Você domina os anfíbios da Bahia.'],
+            [70,'🌿','Muito bem!','Você conhece bem nossas joias anfíbias.'],
+            [50,'🔍','Bom começo!','Visite a exposição para aprender ainda mais.'],
+            [0,'🌱','A exposição vai te surpreender!','Há muito para descobrir sobre os anfíbios da Bahia.']];
+  const [,e,t,s]=m.find(([n])=>pct>=n);
+  document.getElementById('vre').textContent=e;document.getElementById('vrt').textContent=t;
+  document.getElementById('vrs').textContent=vC+' de '+vQs.length+' corretas ('+pct+'%). '+s;
+}
+
+fRestart();vRestart();
+</script>
+</body>
+</html>
